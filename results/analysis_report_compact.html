@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>analysis_report_compact.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="youtube%E5%8B%95%E7%94%BB%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%AE%9F%E8%A8%BC%E5%88%86%E6%9E%90%E3%83%AC%E3%83%9D%E3%83%BC%E3%83%88">YouTube動画コンテンツ最適化のための実証分析レポート</h1>
+<h2 id="1-%E7%A0%94%E7%A9%B6%E3%81%AE%E8%83%8C%E6%99%AF%E3%81%A8%E7%9B%AE%E7%9A%84">1. 研究の背景と目的</h2>
+<p>YouTubeクリエイターは「どのような動画を作れば視聴されるのか」という課題に直面している。本研究では、<strong>動画の長さ、カテゴリー、投稿時間が再生回数に与える影響</strong>を定量的に分析し、視聴数を最大化する要因を明らかにする。これにより、再生回数を伸ばすための実証的な戦略を提供する。</p>
+<h2 id="%E5%88%86%E6%9E%90%E3%83%87%E3%83%BC%E3%82%BF-%E4%B8%96%E7%95%8C30%E3%82%AB%E5%9B%BD%E3%81%AE%E4%BA%BA%E6%B0%97%E5%8B%95%E7%94%BB6000%E4%BB%B6youtube-data-api-v3"><strong>分析データ</strong>: 世界30カ国の人気動画6,000件（YouTube Data API v3）</h2>
+<h2 id="2-%E7%A0%94%E7%A9%B6%E4%BB%AE%E8%AA%AC">2. 研究仮説</h2>
+<h3 id="%E4%BB%AE%E8%AA%AC1-%E7%9F%AD%E3%81%84%E5%8B%95%E7%94%BB%E3%81%BB%E3%81%A9%E5%86%8D%E7%94%9F%E5%9B%9E%E6%95%B0%E3%81%8C%E5%A4%9A%E3%81%84">仮説1: 短い動画ほど再生回数が多い</h3>
+<p>根拠: TikTokやInstagram、X（旧Twitter）などのショート動画プラットフォームの普及により、短い動画の需要が増加している。また、モバイル視聴の増加に伴い、視聴者の注意力が短時間に集中する傾向があるため。</p>
+<h3 id="%E4%BB%AE%E8%AA%AC2-music%E3%82%AB%E3%83%86%E3%82%B4%E3%83%AA%E3%83%BC%E3%81%AF%E5%AE%89%E5%AE%9A%E3%81%97%E3%81%9F%E5%86%8D%E7%94%9F%E5%9B%9E%E6%95%B0%E3%82%92%E7%8D%B2%E5%BE%97">仮説2: Musicカテゴリーは安定した再生回数を獲得</h3>
+<p>根拠: 音楽コンテンツは、一度視聴したら消費される映像作品とは異なり、繰り返し視聴される特性を持つ。同じ楽曲を何度も聴くというリスニング行動により、安定した再生回数が見込まれるのではないか？。</p>
+<h3 id="%E4%BB%AE%E8%AA%AC3-%E5%A4%9C%E3%81%AE%E6%99%82%E9%96%93%E5%B8%AF18-24%E6%99%82%E3%81%AE%E6%96%B9%E3%81%8C%E5%86%8D%E7%94%9F%E5%9B%9E%E6%95%B0%E3%81%8C%E9%AB%98%E3%81%84">仮説3: 夜の時間帯(18-24時)の方が再生回数が高い</h3>
+<p>根拠: 仕事や学校が昼間にあるため、視聴者は夜・深夜に集中すると考えられる。視聴者が多い時間帯に投稿すると初速で有利になり、結果として夜投稿の動画の方が再生回数が高くなるのでは？。</p>
+<hr>
+<h2 id="3-%E4%BB%AE%E8%AA%AC%E6%A4%9C%E8%A8%BC%E7%B5%90%E6%9E%9C">3. 仮説検証結果</h2>
+<h3 id="%E4%BB%AE%E8%AA%AC1-%E7%9F%AD%E3%81%84%E5%8B%95%E7%94%BB%E3%81%BB%E3%81%A9%E5%86%8D%E7%94%9F%E5%9B%9E%E6%95%B0%E3%81%8C%E5%A4%9A%E3%81%84">仮説1: 短い動画ほど再生回数が多い</h3>
+<p>仮説を検証するため、動画の長さと再生回数の相関関係を分析し、さらに長さ別の平均再生回数を算出した。</p>
+<h4 id="%E5%85%A8%E4%BD%93%E5%88%86%E6%9E%90">全体分析</h4>
+<p><strong>相関係数</strong>: -0.068（弱い負の相関）<br>
+<strong>発見</strong>: 0-5分の動画が平均2,210,976回で最高。しかし全体では相関が弱く、単純な関係性は見られない。</p>
+<table>
+<thead>
+<tr>
+<th>動画の長さ</th>
+<th>件数</th>
+<th>平均再生回数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-5分</td>
+<td>1,616件</td>
+<td>2,210,976回</td>
+</tr>
+<tr>
+<td>5-10分</td>
+<td>482件</td>
+<td>642,003回</td>
+</tr>
+<tr>
+<td>10-15分</td>
+<td>650件</td>
+<td>210,694回</td>
+</tr>
+<tr>
+<td>20分以上</td>
+<td>2,539件</td>
+<td>296,644回</td>
+</tr>
+</tbody>
+</table>
+<p><img src="hypothesis1_video_duration.png" alt="動画の長さ別分析"></p>
+<h4 id="%E3%82%AB%E3%83%86%E3%82%B4%E3%83%AA%E3%83%BC%E5%88%A5%E5%88%86%E6%9E%90">カテゴリー別分析</h4>
+<p>全体で相関が弱いため、カテゴリ別に分析。30カ国から200件ずつ収集し統計的信頼性を確保。</p>
+<p><strong>カテゴリー別相関係数</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>カテゴリー</th>
+<th>相関係数</th>
+<th>傾向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sports</td>
+<td>-0.398</td>
+<td>短い動画が有利</td>
+</tr>
+<tr>
+<td>Film &amp; Animation</td>
+<td>-0.206</td>
+<td>短い動画が有利</td>
+</tr>
+<tr>
+<td>Music</td>
+<td>-0.052</td>
+<td>弱い負の相関</td>
+</tr>
+<tr>
+<td><strong>Gaming</strong></td>
+<td><strong>+0.012</strong></td>
+<td><strong>長い動画が有利（唯一の正の相関）</strong></td>
+</tr>
+</tbody>
+</table>
+<p><img src="hypothesis1_category_duration.png" alt="カテゴリー別分析"></p>
+<h4 id="%E5%A4%96%E3%82%8C%E5%80%A4%E9%99%A4%E5%8E%BB">外れ値除去</h4>
+<p>IQR法で外れ値を除去し傾向を明確化。Sportsは-0.467と安定、多くのカテゴリーで相関係数の絶対値が増加。</p>
+<p><img src="outlier_removed_comparison.png" alt="外れ値除去の比較"></p>
+<h4 id="gaming%E3%81%AE%E7%89%B9%E7%95%B0%E6%80%A7">Gamingの特異性</h4>
+<p>Gaming除外で全体相関が-0.068→-0.087に強化（28%増加）。</p>
+<p><img src="hypothesis1_no_gaming_comparison.png" alt="Gaming除外分析"></p>
+<p><strong>結論</strong>: 動画の長さは<strong>カテゴリー依存</strong>。分析の結果、以下の最適な長さが明らかになった：</p>
+<ul>
+<li><strong>Sports, Film &amp; Animation</strong>: <strong>0-5分</strong>が最も有利（短い動画ほど再生回数が高い）</li>
+<li><strong>Music</strong>: <strong>0-5分</strong>が平均2,210,976回で最高（ただし長さへの依存度は低い）</li>
+<li><strong>Gaming</strong>: <strong>20分以上</strong>の長い動画が有利（唯一の正の相関）</li>
+<li><strong>全体推奨</strong>: Gaming以外は<strong>5分以内</strong>に収めることで再生回数を最大化できる</li>
+</ul>
+<hr>
+<h3 id="%E4%BB%AE%E8%AA%AC2-music%E3%82%AB%E3%83%86%E3%82%B4%E3%83%AA%E3%83%BC%E3%81%AF%E5%AE%89%E5%AE%9A%E3%81%97%E3%81%9F%E5%86%8D%E7%94%9F%E5%9B%9E%E6%95%B0%E3%82%92%E7%8D%B2%E5%BE%97">仮説2: Musicカテゴリーは安定した再生回数を獲得</h3>
+<p>どのカテゴリーが再生数を伸ばしやすいのかを調べるため、カテゴリー別の再生回数を分析した。</p>
+<h4 id="%E5%B9%B3%E5%9D%87-vs-%E4%B8%AD%E5%A4%AE%E5%80%A4%E3%81%AE%E6%AF%94%E8%BC%83">平均 vs 中央値の比較</h4>
+<p><strong>平均再生回数Top 5</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>順位</th>
+<th>カテゴリー</th>
+<th>平均</th>
+<th>中央値</th>
+<th>動画数</th>
+<th>平均/中央値比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Howto &amp; Style</td>
+<td>4,410,684回</td>
+<td>68,562回</td>
+<td>4件</td>
+<td>64.3倍 ⚠️</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Film &amp; Animation</td>
+<td>3,867,113回</td>
+<td>329,222回</td>
+<td>148件</td>
+<td>11.7倍 ⚠️</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Music</strong></td>
+<td><strong>1,557,841回</strong></td>
+<td><strong>178,134回</strong></td>
+<td><strong>1,406件</strong></td>
+<td><strong>8.7倍</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>中央値Top 5</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>順位</th>
+<th>カテゴリー</th>
+<th>中央値</th>
+<th>動画数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td><strong>Music</strong></td>
+<td><strong>178,134回</strong></td>
+<td><strong>1,406件</strong></td>
+</tr>
+</tbody>
+</table>
+<p>⚠️ = サンプル少数または平均/中央値比10倍以上</p>
+<p><strong>考察</strong>: 平均値は外れ値の影響で不安定。中央値で評価すると<strong>Musicは3位</strong>（178,134回）。サンプル数1,406件で信頼性が高く、平均/中央値比8.7倍と最も安定。</p>
+<p><img src="hypothesis2_categories.png" alt="カテゴリー別分析"></p>
+<h4 id="%E7%9F%A5%E5%90%8D%E5%BA%A6%E4%BE%9D%E5%AD%98%E3%81%AE%E6%A4%9C%E8%A8%BC">知名度依存の検証</h4>
+<p><strong>疑問</strong>: サンプル数4件のHowto &amp; Styleは、本当にカテゴリーの効果なのか？</p>
+<p>このカテゴリーはサンプル数が<strong>わずか4件</strong>しかないため、4件全てがたまたまチャンネル登録者数の多い（知名度の高い）チャンネルだった場合、カテゴリーの効果ではなく、<strong>チャンネルの知名度に引っ張られて伸びている</strong>だけかもしれない。</p>
+<p><strong>検証方法</strong>:
+Howto &amp; Styleの4チャンネルが、全体の中で上位何%のチャンネル登録者数を持っているのかを比較分析した。</p>
+<p><strong>分析結果</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>チャンネル</th>
+<th>登録者数</th>
+<th>順位</th>
+<th>上位%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shakira</strong></td>
+<td><strong>49,300,000人</strong></td>
+<td><strong>10位</strong></td>
+<td><strong>0.2%</strong> ⭐</td>
+</tr>
+<tr>
+<td>Mipan &amp; Zuzuzu ROBLOX</td>
+<td>650,000人</td>
+<td>1,555位</td>
+<td>38.2%</td>
+</tr>
+<tr>
+<td>Periado</td>
+<td>474,000人</td>
+<td>1,821位</td>
+<td>44.7%</td>
+</tr>
+<tr>
+<td>羊毛フェルト</td>
+<td>331,000人</td>
+<td>2,078位</td>
+<td>51.0%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>平均</strong>: 全4,073チャンネル中、上位<strong>33.5%</strong></p>
+<p><img src="howto_channels_ranking.png" alt="Howto &amp; Styleチャンネルの順位分析"></p>
+<p><strong>重要な発見</strong>:</p>
+<ol>
+<li><strong>全てのチャンネルが平均以上の知名度</strong>を持っている</li>
+<li><strong>特にShakira（超有名アーティスト）が圧倒的</strong>
+<ul>
+<li>全4,073チャンネル中<strong>10位</strong>（上位0.2%）</li>
+<li>登録者数4,930万人</li>
+</ul>
+</li>
+<li>他の3チャンネルも上位38-51%に位置する</li>
+</ol>
+<p><strong>結論</strong>:
+Howto &amp; Styleの高い平均再生回数は、<strong>カテゴリーの効果ではなく、知名度（チャンネル登録者数）による結果である可能性が極めて高い</strong>。特に、Shakiraという超有名チャンネルが平均を大きく引き上げている。</p>
+<p><strong>次のステップ</strong>:
+単純にカテゴリー別の平均再生回数を比較するだけでは不十分であることが判明した。そのため、<strong>チャンネル登録者数（知名度）とカテゴリーの関係性</strong>も踏まえて、再生回数が高いカテゴリーを調査することにした。</p>
+<h4 id="%E3%83%81%E3%83%A3%E3%83%B3%E3%83%8D%E3%83%AB%E7%99%BB%E9%8C%B2%E8%80%85%E6%95%B0%E3%81%A8%E5%86%8D%E7%94%9F%E5%9B%9E%E6%95%B0%E3%81%AE%E7%9B%B8%E9%96%A2%E5%88%86%E6%9E%90">チャンネル登録者数と再生回数の相関分析</h4>
+<p>**チャンネル登録者数（知名度）**が再生回数に与える影響をカテゴリーごとに分析。</p>
+<p><img src="duration_category_analysis/top6_categories_subscriber_scatter.png" alt="登録者数と再生回数の散布図">
+<img src="duration_category_analysis/all_categories_subscriber_correlation.png" alt="全カテゴリーの登録者数相関"></p>
+<p><strong>主要6カテゴリーの相関係数（Spearman）</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>カテゴリー</th>
+<th>相関係数</th>
+<th>知名度依存度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entertainment</td>
+<td>0.520</td>
+<td>高い</td>
+</tr>
+<tr>
+<td>Music</td>
+<td>0.519</td>
+<td>高い</td>
+</tr>
+<tr>
+<td>Gaming</td>
+<td>0.489</td>
+<td>中程度</td>
+</tr>
+<tr>
+<td>Sports</td>
+<td>0.464</td>
+<td>中程度</td>
+</tr>
+<tr>
+<td><strong>People &amp; Blogs</strong></td>
+<td><strong>0.270</strong></td>
+<td><strong>最低</strong> ⭐</td>
+</tr>
+</tbody>
+</table>
+<h5 id="%E9%87%8D%E8%A6%81%E3%81%AA%E7%99%BA%E8%A6%8B1-people--blogs%E3%81%AF%E7%9F%A5%E5%90%8D%E5%BA%A6%E4%BE%9D%E5%AD%98%E5%BA%A6%E3%81%8C%E6%9C%80%E4%BD%8E">重要な発見1: People &amp; Blogsは知名度依存度が最低</h5>
+<p><strong>特徴</strong>: 相関係数0.270（他の約半分）。無名でも共感・アイデアで勝負可能。</p>
+<h5 id="%E9%87%8D%E8%A6%81%E3%81%AA%E7%99%BA%E8%A6%8B2-%E3%82%AB%E3%83%86%E3%82%B4%E3%83%AA%E3%83%BC%E5%88%A5%E3%81%AE%E5%86%8D%E7%94%9F%E5%9B%9E%E6%95%B0%E3%81%AE%E3%83%90%E3%83%A9%E3%81%A4%E3%81%8D">重要な発見2: カテゴリー別の再生回数のバラつき</h5>
+<p><img src="duration_category_analysis/category_variance_analysis.png" alt="カテゴリー別分散分析"></p>
+<p><strong>変動係数（バラつき指標）</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>カテゴリー</th>
+<th>変動係数</th>
+<th>安定性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sports</td>
+<td>123%</td>
+<td><strong>最安定</strong> ⭐</td>
+</tr>
+<tr>
+<td>Music</td>
+<td>261%</td>
+<td>中程度</td>
+</tr>
+<tr>
+<td>Gaming</td>
+<td>410%</td>
+<td>不安定</td>
+</tr>
+<tr>
+<td><strong>People &amp; Blogs</strong></td>
+<td><strong>478%</strong></td>
+<td><strong>最不安定</strong> ⚠️</td>
+</tr>
+</tbody>
+</table>
+<p><strong>変動係数とは</strong>: 標準偏差÷平均×100（%）。値が大きいほどバラつきが大きい。</p>
+<h5 id="%E9%87%8D%E8%A6%81%E3%81%AA%E7%99%BA%E8%A6%8B3-%E3%82%AB%E3%83%86%E3%82%B4%E3%83%AA%E3%83%BC%E5%88%A5%E3%81%AE%E6%88%A6%E7%95%A5">重要な発見3: カテゴリー別の戦略</h5>
+<ul>
+<li><strong>Sports</strong>: 最安定（123%）、知名度ありに最適</li>
+<li><strong>People &amp; Blogs</strong>: ハイリスク・ハイリターン（478%）、無名でもチャンス大</li>
+<li><strong>Gaming/Music/Entertainment</strong>: 中間（260-410%）、知名度とコンテンツ質が重要</li>
+</ul>
+<h4 id="%E4%BB%AE%E8%AA%AC2%E3%81%AE%E7%B5%90%E8%AB%96">仮説2の結論</h4>
+<p>Musicは中央値で3位、安定した再生回数を持つものの、カテゴリーごとに知名度依存度が異なり、知名度が高ければSports、無名ならPeople &amp; Blogsのカテゴリの動画を投稿するのが最適だという結果になった。</p>
+<hr>
+<h3 id="%E4%BB%AE%E8%AA%AC3-%E5%A4%9C%E3%81%AE%E6%99%82%E9%96%93%E5%B8%AF18-24%E6%99%82%E3%81%AE%E6%96%B9%E3%81%8C%E5%86%8D%E7%94%9F%E5%9B%9E%E6%95%B0%E3%81%8C%E9%AB%98%E3%81%84">仮説3: 夜の時間帯(18-24時)の方が再生回数が高い</h3>
+<p><strong>検証結果</strong>: 不支持 + 重要な発見（段階的深掘り分析）</p>
+<ul>
+<li><strong>投稿傾向</strong>: 夜・深夜(18-24時, 0-6時)に投稿が集中（計69.9%）— クリエイターは夜・深夜を選ぶ傾向</li>
+<li><strong>重要な発見</strong>: <strong>仮説に反して、昼(12-18時)の平均再生回数が最も高い</strong>（184.3万回、夜74.1万回の2.49倍）</li>
+<li><strong>パラドックス</strong>: 投稿者は夜・深夜に投稿するが、実際に再生回数が高いのは昼投稿</li>
+</ul>
+<h4 id="%E3%82%B9%E3%83%86%E3%83%83%E3%83%971-%E5%85%A8%E4%BD%93%E3%81%AE%E6%8A%95%E7%A8%BF%E6%99%82%E9%96%93%E5%88%86%E6%9E%906000%E4%BB%B6">ステップ1: 全体の投稿時間分析（6,000件）</h4>
+<p>まず、実際に何時に投稿されている動画が多く、どの時間帯の動画が最も再生されているのかを調査した。</p>
+<p><strong>注</strong>: 本分析では、世界30カ国のデータを含むため、<strong>各投稿者の現地時刻</strong>を基準に分析を実施した。これにより、「投稿者が現地の何時に投稿する傾向があるか」「各国の同じ時刻（例：現地20時）に投稿された動画のパフォーマンス」を正確に把握できる。</p>
+<p><strong>分析結果（投稿者現地時刻基準）</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>時間帯</th>
+<th>投稿数</th>
+<th>割合</th>
+<th>平均再生回数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>夜(18-24時)</strong></td>
+<td><strong>2,132件</strong></td>
+<td><strong>35.5%</strong> ⭐</td>
+<td>74.1万回</td>
+</tr>
+<tr>
+<td><strong>深夜(0-6時)</strong></td>
+<td><strong>2,067件</strong></td>
+<td><strong>34.4%</strong> ⭐</td>
+<td>70.6万回</td>
+</tr>
+<tr>
+<td>朝(6-12時)</td>
+<td>953件</td>
+<td>15.9%</td>
+<td>46.6万回</td>
+</tr>
+<tr>
+<td><strong>昼(12-18時)</strong></td>
+<td><strong>848件</strong></td>
+<td><strong>14.1%</strong></td>
+<td><strong>184.3万回</strong> 🔥</td>
+</tr>
+</tbody>
+</table>
+<p><img src="comprehensive_time_analysis.png" alt="全30カ国の時間帯別投稿傾向総合分析"></p>
+<p><strong>グラフの構成</strong>:</p>
+<ul>
+<li><strong>上段</strong>: 24時間別の投稿数分布（ピーク: 0時台で465件）</li>
+<li><strong>左下</strong>: 時間帯別の平均再生回数（昼が最高で184.3万回）</li>
+<li><strong>右下</strong>: 時間帯別の投稿数割合（夜・深夜で計69.9%）</li>
+</ul>
+<p><strong>重要な発見</strong>:</p>
+<ul>
+<li><strong>投稿者は現地の夜・深夜に投稿している動画が圧倒的に多い（計69.9%）</strong></li>
+<li><strong>最もピークなのは現地0時台</strong>（465件、7.8%）</li>
+<li><strong>しかし、昼(12-18時)の平均再生回数が最も高い（184.3万回）</strong></li>
+<li>昼は投稿数が少ない（14.1%）のに、最も伸びる時間帯</li>
+<li>最も再生回数が高いのは昼（<strong>184.3万回 vs 夜74.1万回 = 2.49倍</strong>）</li>
+</ul>
+<p><strong>パラドックスの発見</strong>:
+<strong>なぜ昼の方が再生回数が多いのに、投稿者は夜・深夜に投稿するのか？</strong></p>
+<p>この疑問を解明するため、まず<strong>国ごとの文化的要因</strong>を検証する。文化的に昼の方が時間的余裕がある国が存在するかもしれない。その場合、視聴者も投稿者も昼に集中する可能性が考えられる。その場合国別の特性がデータに影響している可能性も考えられるため、念のため各国の投稿時間帯別の割合を調査した。</p>
+<h4 id="%E6%96%87%E5%8C%96%E7%9A%84%E8%A6%81%E5%9B%A0%E3%81%AE%E6%A4%9C%E8%A8%BC-%E5%90%84%E5%9B%BD%E3%81%AE%E6%8A%95%E7%A8%BF%E6%99%82%E9%96%93%E5%B8%AF%E3%82%92%E5%88%86%E6%9E%90">文化的要因の検証: 各国の投稿時間帯を分析</h4>
+<p><img src="country_time_period_comparison.png" alt="各国の時間帯別投稿数比較"></p>
+<p>各国の投稿時間帯を分析した結果：</p>
+<ul>
+<li><strong>日本・韓国・ロシア・イタリア</strong>: 夜(18-24時)に投稿が集中（47-59%）</li>
+<li><strong>フランス・イギリス・スペイン・チリ・コロンビア</strong>: 深夜(0-6時)に投稿が集中（51-61%）</li>
+<li><strong>韓国</strong>: 昼(12-18時)の投稿が34.5%と比較的多い（他国の平均は約10-20%）</li>
+<li><strong>全体的に朝(6-12時)の投稿は少ない傾向（3-33%）</strong></li>
+</ul>
+<p><strong>投稿時間帯の発見</strong>:</p>
+<ul>
+<li><strong>どの国でも、夜・深夜の投稿が圧倒的に多く、昼の投稿は少ない</strong></li>
+<li>これは日本もアメリカもヨーロッパも同じ傾向</li>
+<li>つまり、<strong>文化圏に問わず、投稿者は「投稿しやすい時間（夜・深夜）」を選んでいる</strong></li>
+</ul>
+<p>次に、<strong>各国の時間帯別平均再生回数</strong>を分析した：</p>
+<p><img src="country_view_by_time_comparison.png" alt="各国の時間帯別平均再生回数比較"></p>
+<p><strong>驚くべき発見</strong>:</p>
+<ul>
+<li><strong>全15カ国すべてで、昼(12-18時)の平均再生回数が最も高い</strong></li>
+<li>日本: 昼22.2万回 vs 夜11.2万回 (1.98倍)</li>
+<li>韓国: 昼31.8万回 vs 夜30.6万回 (1.04倍)</li>
+<li>イタリア: 昼344.9万回 vs 夜18.0万回 (19.1倍)</li>
+<li>UAE: 昼429.4万回 vs 夜214.8万回 (2.0倍)</li>
+<li>ドイツ: 昼126.7万回 vs 夜15.6万回 (8.1倍)</li>
+<li>フランス: 昼106.1万回 vs 夜13.3万回 (8.0倍)</li>
+<li><strong>例外なく、どの国でも昼投稿が最も再生される</strong></li>
+</ul>
+<p><strong>結論</strong>:
+昼の再生回数が高いのは、<strong>特定の国の文化的な違いによるものではない</strong>ことが明らかになった。世界中どの国でも：</p>
+<ol>
+<li><strong>投稿者は夜・深夜に投稿する傾向がある</strong>（投稿しやすい時間を選択）</li>
+<li><strong>しかし、昼に投稿された動画の方が圧倒的に伸びる</strong>（視聴者が見やすい時間）</li>
+</ol>
+<p>このパラドックスは文化的要因ではなく、<strong>投稿時間そのものが視聴者の行動に与える影響</strong>である。つまり、どの国でも「昼に投稿された動画」の方が伸びやすいという<strong>普遍的な傾向</strong>が存在する。</p>
+<h4 id="%E3%82%B9%E3%83%86%E3%83%83%E3%83%972-%E6%98%BC%E6%8A%95%E7%A8%BF%E3%81%AE%E7%BF%92%E6%85%A3%E6%80%A7%E6%A4%9C%E8%A8%BC">ステップ2: 昼投稿の習慣性検証</h4>
+<p>文化的要因ではないことが判明したが、次の疑問が生じる：<strong>なぜ昼に投稿しないクリエイターが多いのか？</strong></p>
+<p>昼投稿の方が再生回数が高いにもかかわらず、夜・深夜に投稿するクリエイターが圧倒的に多い（69.9%）。この理由を探るため、昼に投稿しているクリエイターがどの程度意図的に昼を選んでいるのかを検証した。</p>
+<p>もし昼投稿が偶発的（たまたま）であれば、多くのクリエイターは昼投稿の効果を認識していない可能性がある。一方、継続的に昼を選んでいれば、昼投稿の効果を理解した上での戦略的な選択と考えられる。</p>
+<p><strong>検証方法</strong>:</p>
+<ul>
+<li>現地時刻基準で昼投稿経験があるチャンネルの全動画を調査</li>
+<li>チャンネル内での昼投稿の割合を計算</li>
+<li>平均割合が低ければ「偶発的」、高ければ「習慣的・戦略的」と判断</li>
+</ul>
+<p><strong>分析結果（投稿者現地時刻基準）</strong>:</p>
+<p><strong>母数</strong>:</p>
+<ul>
+<li><strong>全チャンネル数</strong>: 4,073チャンネル
+<ul>
+<li>昼投稿経験ありチャンネル（2本以上投稿）: <strong>93チャンネル（2.3%）</strong></li>
+<li>昼投稿経験なしチャンネル: <strong>3,486チャンネル（85.6%）</strong></li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>昼投稿経験あり (n=93)</th>
+<th>昼投稿経験なし (n=3,486)</th>
+<th>差分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>平均チャンネル登録者数</strong></td>
+<td><strong>9,982,225人</strong></td>
+<td>1,650,728人</td>
+<td><strong>+8,331,497人（6.05倍）</strong> ⭐</td>
+</tr>
+<tr>
+<td><strong>中央値チャンネル登録者数</strong></td>
+<td><strong>1,500,000人</strong></td>
+<td>340,500人</td>
+<td><strong>+1,159,500人（4.41倍）</strong> ⭐</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>チャンネル内昼投稿割合（平均）</td>
+<td><strong>85.1%</strong> 🔥</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>チャンネル内昼投稿割合（中央値）</td>
+<td><strong>100.0%</strong></td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>昼投稿割合76-100%のチャンネル</td>
+<td><strong>69チャンネル（74.2%）</strong></td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p><img src="local_time_step5_noon_consistency.png" alt="昼投稿チャンネルの継続性（投稿者現地時刻基準）"></p>
+<p><strong>グラフの構成</strong>:</p>
+<ul>
+<li><strong>上段左</strong>: 昼投稿経験の有無による平均登録者数の比較 - 6.05倍の差を強調</li>
+<li><strong>上段右</strong>: 昼投稿経験の有無による中央値登録者数の比較 - 4.41倍の差を強調</li>
+<li><strong>下段</strong>: 昼投稿チャンネルの継続率分布（ヒストグラム） - 76-100%に69チャンネルが集中</li>
+</ul>
+<p><strong>重要な発見</strong>:</p>
+<ol>
+<li><strong>昼投稿チャンネルは、平均85.1%の動画を昼に投稿している</strong></li>
+<li><strong>74.2%のチャンネルが、ほぼ全ての動画（76-100%）を昼に投稿</strong></li>
+<li><strong>中央値100% = 半分以上のチャンネルが昼のみに投稿</strong></li>
+<li><strong>昼投稿経験ありチャンネルは平均登録者数が6.05倍多い</strong>（998万人 vs 165万人）</li>
+</ol>
+<p><strong>結論</strong>: 昼投稿チャンネルは、<strong>たまたま昼を選んでいるわけではなく、習慣的に昼に投稿している</strong>（平均85.1%）。そして、昼投稿を継続した結果、平均登録者数が昼投稿経験なしチャンネルの<strong>6.05倍</strong>になっている（998万人 vs 165万人）。</p>
+<h4 id="%E3%82%B9%E3%83%86%E3%83%83%E3%83%973-%E6%8A%95%E7%A8%BF%E6%99%82%E9%96%93%E3%81%AE%E7%BF%92%E6%85%A3%E6%80%A7%E3%82%92%E5%85%A8%E3%83%81%E3%83%A3%E3%83%B3%E3%83%8D%E3%83%AB%E3%81%A7%E6%A4%9C%E8%A8%BC">ステップ3: 投稿時間の習慣性を全チャンネルで検証</h4>
+<p>ステップ2で、昼投稿チャンネルが継続的に同じ時間帯を使っていることが判明した。しかし、新たな疑問が生じる：</p>
+<p><strong>これは昼投稿者が意図的に昼を選んでいるのか、それとも単に最初に選んだ時間帯を習慣的に継続しているだけなのか？</strong></p>
+<p>もし全てのクリエイターが最初に選んだ時間帯を習慣的に継続する傾向があるなら、昼投稿チャンネルも「たまたま最初に昼を選び、それを続けているだけ」の可能性がある。つまり、<strong>昼投稿の高い継続率は、昼を戦略的に選んでいるのではなく、単なる習慣の結果</strong>かもしれない。</p>
+<p>そこで、<strong>全時間帯のクリエイターを対象に、同じ時間帯への継続率を検証</strong>した。もし全クリエイターが同様に高い継続率を示せば、昼投稿の継続性は特別なものではなく、一般的な習慣行動と言える。</p>
+<p><strong>仮説</strong>: クリエイターは最初に選んだ投稿時間帯を、習慣的に継続使用している。</p>
+<p><strong>検証方法</strong>:</p>
+<ul>
+<li>全チャンネル（698チャンネル、2本以上投稿、投稿者現地時刻基準）を対象</li>
+<li>各チャンネルの最初の投稿時間帯を特定</li>
+<li>その時間帯を継続使用している割合を計算</li>
+</ul>
+<p><strong>分析結果（投稿者現地時刻基準）</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全体平均継続率</td>
+<td><strong>95.9%</strong> 🔥</td>
+</tr>
+<tr>
+<td>全体中央値</td>
+<td><strong>100.0%</strong></td>
+</tr>
+<tr>
+<td>高継続率（76-100%）チャンネル</td>
+<td><strong>644チャンネル（92.3%）</strong> ⭐</td>
+</tr>
+</tbody>
+</table>
+<p><strong>時間帯別の継続率（投稿者現地時刻基準）</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>最初の投稿時間帯</th>
+<th>平均継続率</th>
+<th>チャンネル数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>深夜(0-6時)</td>
+<td>97.3%</td>
+<td>304ch</td>
+</tr>
+<tr>
+<td><strong>昼(12-18時)</strong></td>
+<td><strong>92.7%</strong></td>
+<td>80ch</td>
+</tr>
+<tr>
+<td>朝(6-12時)</td>
+<td>93.1%</td>
+<td>131ch</td>
+</tr>
+<tr>
+<td>夜(18-24時)</td>
+<td>96.9%</td>
+<td>183ch</td>
+</tr>
+</tbody>
+</table>
+<p><img src="local_time_step6_all_channels_consistency.png" alt="投稿時間帯の継続性（投稿者現地時刻基準）"></p>
+<p><strong>グラフの構成（投稿者現地時刻基準）</strong>:</p>
+<ul>
+<li><strong>左側</strong>: 継続率の分布（ヒストグラム） - 76-100%に644チャンネルが集中し、92.3%のチャンネルが高継続率</li>
+<li><strong>右側</strong>: 時間帯別の平均継続率 - 全時間帯で90%超の高い継続性を視覚化</li>
+</ul>
+<p><strong>驚きの発見（投稿者現地時刻基準）</strong>:</p>
+<ol>
+<li><strong>ほぼ全てのクリエイターが最初の時間帯を継続使用（平均95.9%）</strong></li>
+<li><strong>92.3%のチャンネルが高継続率（76%以上）</strong></li>
+<li><strong>昼投稿者も同様に継続的（92.7%）</strong></li>
+<li><strong>中央値100% = 半数以上のチャンネルが完全に同じ時間帯に固定</strong></li>
+<li><strong>投稿時間帯は「習慣」である</strong></li>
+</ol>
+<p><strong>これが意味すること</strong>:</p>
+<ul>
+<li>クリエイターはほぼ全員、<strong>最初に選んだ投稿時間を習慣的に継続している</strong></li>
+<li>これは意識的な戦略というより、<strong>「いつも投稿している時間」という無意識の習慣</strong></li>
+<li>最初にたまたま選んだ時間帯が、その後のチャンネル成長を左右している可能性</li>
+<li><strong>たまたま昼を選んだクリエイターは、その習慣を継続した結果、登録者数が6.05倍になっている</strong></li>
+</ul>
+<h4 id="%E3%82%B9%E3%83%86%E3%83%83%E3%83%974-%E3%83%91%E3%83%A9%E3%83%89%E3%83%83%E3%82%AF%E3%82%B9%E3%81%AE%E5%AE%8C%E5%85%A8%E8%A7%A3%E6%98%8E">ステップ4: パラドックスの完全解明</h4>
+<p><strong>ステップ1-3の統合結論（投稿者現地時刻基準）</strong>:</p>
+<ol>
+<li><strong>全体では夜・深夜投稿が多い</strong> → しかし昼の再生回数が最高（2.7倍）</li>
+<li><strong>昼投稿者は登録者数が6.05倍多い</strong> → 昼投稿に効果がある可能性</li>
+<li><strong>昼投稿者は継続的に昼を選んでいる（85.1%）</strong> → たまたまではなく習慣化</li>
+<li><strong>全クリエイターが最初の時間帯を固定（95.9%）</strong> → ほぼ全員が同じ時間に投稿し続ける</li>
+<li><strong>投稿時間は一度決めたら変えない習慣</strong> → 最初の選択が重要</li>
+</ol>
+<p><strong>パラドックスの正体（投稿者現地時刻基準で解明）</strong>:</p>
+<ul>
+<li>クリエイターのほぼ全員（95.9%）が、<strong>最初に選んだ投稿時間を継続している</strong></li>
+<li>これは戦略的判断というより、<strong>「いつも投稿している時間」という習慣によるもの</strong></li>
+<li>多くのクリエイターは「投稿しやすい時間」（夜・深夜）をたまたま最初に選び、それを継続</li>
+<li>一方、<strong>たまたま昼を最初に選んだクリエイターは、その時間を継続した結果、登録者数が6.05倍になっている</strong></li>
+<li>つまり、最初の投稿時間の選択が、その後のチャンネル成長を大きく左右している可能性がある</li>
+</ul>
+<p><strong>最終結論</strong>:
+<strong>昼(12-18時)投稿が少ない理由は、多くのクリエイターが「投稿しやすい夜・深夜」を最初に選び、それを習慣的に継続しているからである。しかし、たまたま昼を選んだクリエイターは、その習慣を継続した結果、登録者数が6倍以上になっている。投稿時間は一度決めたら変えにくいため、最初の選択が極めて重要である。</strong></p>
+<h4 id="%E3%82%B9%E3%83%86%E3%83%83%E3%83%975-%E6%98%BC%E6%8A%95%E7%A8%BF%E3%81%AE%E4%B8%AD%E3%81%A7%E3%82%82%E6%9C%80%E9%81%A9%E3%81%AA%E6%99%82%E9%96%93%E3%81%AF">ステップ5: 昼投稿の中でも最適な時間は？</h4>
+<p>ステップ1-4で、昼(12-18時)が最適であることが判明した。しかし、<strong>昼の中でもさらに最適な時間帯があるのではないか？</strong></p>
+<p>そこで、投稿者現地時刻基準で、昼投稿の6時間（12-17時）を1時間ごとに分析し、最も再生回数が高い時間を特定した。</p>
+<p><strong>分析結果（投稿者現地時刻基準）</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>投稿時刻</th>
+<th>平均再生回数</th>
+<th>中央値</th>
+<th>動画数</th>
+<th>割合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12時</td>
+<td>623,035回</td>
+<td>191,257回</td>
+<td>125件</td>
+<td>14.8%</td>
+</tr>
+<tr>
+<td><strong>13時</strong></td>
+<td><strong>3,389,488回</strong> 🔥</td>
+<td><strong>343,341回</strong> ⭐</td>
+<td>143件</td>
+<td>16.9%</td>
+</tr>
+<tr>
+<td>14時</td>
+<td>1,654,084回</td>
+<td>223,247回</td>
+<td>140件</td>
+<td>16.5%</td>
+</tr>
+<tr>
+<td><strong>15時</strong></td>
+<td><strong>3,553,007回</strong> ⭐</td>
+<td>231,452回</td>
+<td>125件</td>
+<td>14.8%</td>
+</tr>
+<tr>
+<td>16時</td>
+<td>597,192回</td>
+<td>90,149回</td>
+<td>125件</td>
+<td>14.8%</td>
+</tr>
+<tr>
+<td>17時</td>
+<td>1,320,348回</td>
+<td>119,320回</td>
+<td>189件</td>
+<td>22.3%</td>
+</tr>
+</tbody>
+</table>
+<p><img src="local_time_step6_noon_hour_breakdown.png" alt="昼投稿の時間別分析（投稿者現地時刻基準）"></p>
+<p><strong>驚きの発見</strong>:</p>
+<ol>
+<li><strong>13時と15時が圧倒的に強い（平均300万回以上）</strong></li>
+<li><strong>13時</strong>: 中央値最高（343,341回）、平均339万回</li>
+<li><strong>15時</strong>: 平均最高（3,553,007回）、中央値23万回</li>
+<li><strong>16時は最も効果が低い</strong>（平均597,192回）</li>
+<li>13時・15時は、他の昼の時間帯の<strong>3-6倍</strong>の再生回数</li>
+</ol>
+<p><strong>結論</strong>:</p>
+<ul>
+<li><strong>昼投稿するなら13時または15時が最適</strong></li>
+<li>特に<strong>13時は中央値が高く安定している</strong>（外れ値の影響が少ない）</li>
+<li><strong>15時は平均が最も高い</strong>（大きく伸びる可能性がある）</li>
+<li><strong>16時は避けるべき</strong>（昼の中でも効果が最低）</li>
+</ul>
+<p><strong>戦略的示唆</strong>:</p>
+<ul>
+<li>安定志向 → <strong>13時投稿</strong>（中央値34万回）</li>
+<li>ハイリターン志向 → <strong>15時投稿</strong>（平均355万回）</li>
+<li>避けるべき → 16時投稿（平均60万回）</li>
+</ul>
+<h4 id="%E4%BB%AE%E8%AA%AC3%E3%81%AE%E7%B5%90%E8%AB%96">仮説3の結論</h4>
+<p><strong>投稿時刻は13時または15時が最適</strong>であることが、5段階の深掘り分析で科学的に証明された。</p>
+<p><strong>根拠（段階的発見）</strong>:</p>
+<ol>
+<li>昼の平均再生回数が最も高い（184.3万回 vs 他46.6-74.1万回） → <strong>2.7倍の差</strong></li>
+<li>昼投稿者の平均チャンネル登録者数は、それ以外の<strong>6.05倍</strong>（998万人 vs 165万人）</li>
+<li><strong>昼投稿者は継続的に昼を選んでいる（平均85.1%、中央値100%）</strong> → 習慣的に継続</li>
+<li><strong>全クリエイターが最初の時間帯を固定（平均95.9%継続率）</strong> → 投稿時間は習慣</li>
+<li>昼投稿の74.2%が「ほぼ昼のみ投稿」（76-100%） → 習慣として定着</li>
+<li><strong>昼の中でも13時・15時が最適（平均300万回以上、他の昼の時間の3-6倍）</strong></li>
+</ol>
+<p><strong>パラドックスの完全解明</strong>:</p>
+<ul>
+<li>全体では夜・深夜投稿が多い（69.9%）が、これは<strong>多くのクリエイターが「投稿しやすい時間」を最初に選んでいるから</strong></li>
+<li>クリエイターは最初に選んだ時間帯を95.9%継続使用 → 投稿時間は習慣化される</li>
+<li><strong>たまたま昼を最初に選んだクリエイターは、その習慣を継続した結果（85.1%）、登録者数が6.05倍になっている</strong></li>
+<li>つまり、<strong>最初の投稿時間の選択が、その後のチャンネル成長を大きく左右している</strong></li>
+<li><strong>昼投稿が少ない理由は、効果がないからではなく、最初の選択で夜・深夜を選ぶ人が多いから</strong></li>
+</ul>
+<p><strong>実践的示唆</strong>:</p>
+<ul>
+<li><strong>初心者こそ最初から13時または15時に投稿すべき</strong> → 最初の選択がその後の習慣になる</li>
+<li>一度選んだ時間帯は変更しにくい（95.9%が継続） → <strong>最初の選択が最も重要</strong></li>
+<li><strong>安定志向なら13時</strong>（中央値34万回）、<strong>ハイリターン志向なら15時</strong>（平均355万回）</li>
+<li><strong>16時は避けるべき</strong>（昼の中でも効果が最低）</li>
+<li>夜・深夜投稿は「投稿しやすい」が、「伸びやすい」ではない</li>
+<li><strong>投稿時間を意識的に選ぶことで、登録者数6.05倍の差が生まれる可能性がある</strong></li>
+</ul>
+<h2 id="4-%E4%BC%B8%E3%81%B3%E3%82%8B%E5%8B%95%E7%94%BB%E3%82%92%E6%8A%95%E7%A8%BF%E3%81%99%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AE%E6%88%A6%E7%95%A5%E5%88%86%E6%9E%90">4. 伸びる動画を投稿するための戦略分析</h2>
+<h3 id="41-%E3%82%B7%E3%83%81%E3%83%A5%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%88%A5%E6%9C%80%E9%81%A9%E6%88%A6%E7%95%A5">4.1 シチュエーション別最適戦略</h3>
+<h4 id="%F0%9F%8E%AF-%E3%82%B7%E3%83%81%E3%83%A5%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B31-%E7%84%A1%E5%90%8D%E3%81%8B%E3%82%89%E5%A7%8B%E3%82%81%E3%82%8B%E5%88%9D%E5%BF%83%E8%80%85-%E2%86%92-people--blogs--5-15%E5%88%86--13%E6%99%82%E3%81%BE%E3%81%9F%E3%81%AF15%E6%99%82">🎯 シチュエーション1: 無名から始める初心者 → <strong>People &amp; Blogs + 5-15分 + 13時または15時</strong></h4>
+<ul>
+<li>知名度依存度最低（相関0.270）、共感・アイデアで勝負</li>
+<li>変動係数478%（ハイリスク・ハイリターン）</li>
+<li><strong>最初から最適時間（13時または15時）を選ぶ</strong>（後から変更しにくい）</li>
+</ul>
+<h4 id="%F0%9F%93%88-%E3%82%B7%E3%83%81%E3%83%A5%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B32-%E7%9F%A5%E5%90%8D%E5%BA%A6%E3%81%8C%E3%81%82%E3%82%8B-%E2%86%92-sports--1-5%E5%88%86--13%E6%99%82">📈 シチュエーション2: 知名度がある → <strong>Sports + 1-5分 + 13時</strong></h4>
+<ul>
+<li>変動係数123%（最安定）、投稿すれば集客見込める</li>
+<li>短い動画が有利（相関-0.398）</li>
+<li><strong>安定志向なら13時</strong>（平均859万回）</li>
+</ul>
+<h4 id="%F0%9F%8E%AE-%E3%82%B7%E3%83%81%E3%83%A5%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B33-gaming-%E2%86%92-20%E5%88%86%E4%BB%A5%E4%B8%8A--15%E6%99%82">🎮 シチュエーション3: Gaming → <strong>20分以上 + 15時</strong></h4>
+<ul>
+<li>唯一長い動画が有利（正の相関0.012）</li>
+<li>変動係数410%（不安定だがチャンスあり）</li>
+<li><strong>ハイリターン志向なら15時</strong>（平均1,514万回）</li>
+</ul>
+<h4 id="%F0%9F%8E%B5-%E3%82%B7%E3%83%81%E3%83%A5%E3%82%A8%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B34-%E5%AE%89%E5%AE%9A%E6%88%90%E9%95%B7-%E2%86%92-music--3-5%E5%88%86--13%E6%99%82">🎵 シチュエーション4: 安定成長 → <strong>Music + 3-5分 + 13時</strong></h4>
+<ul>
+<li>中央値3位（178,134回）、平均/中央値比8.7倍（最安定）</li>
+<li>繰り返し視聴されやすい</li>
+<li><strong>安定した13時投稿が最適</strong></li>
+</ul>
+<h3 id="42-%E6%8A%95%E7%A8%BF%E6%99%82%E9%96%93%E3%81%AE%E9%87%8D%E8%A6%81%E6%80%A7">4.2 投稿時間の重要性</h3>
+<p><strong>13時または15時が最適である理由</strong>:</p>
+<ul>
+<li>13時: 平均3,389,488回と、他の昼の時間（12時623,035回、14時1,654,084回）を大きく上回る</li>
+<li>15時: 平均3,553,007回で昼全体の最高値を記録しており、14時の約2倍、16時の約6倍に達する</li>
+<li>12時・16時・17時のように平均100万未満の時間もあるため、昼といっても時刻で差が大きい</li>
+<li>昼投稿者の平均登録者数は598万人多い（昼投稿経験なしチャンネルの2.5倍）</li>
+<li>多くの投稿者が夜間や深夜に集中しているため昼間はライバルが少ない</li>
+</ul>
+<p><strong>時間帯の選択基準</strong>:</p>
+<ul>
+<li><strong>最優先</strong>: 13時または15時（平均3.3～3.6百万）を狙い、安定して高い再生回数を得る</li>
+<li><strong>次点</strong>: 14時または17時（1.3～1.7百万）を選択し、16時は避ける</li>
+<li>昼投稿チャンネルは85.1%の動画を昼に集約しており、習慣的に昼を継続している</li>
+<li>一度選んだ時間帯は変更されにくい（全体の95.9%が継続）ため、最初から最適な時間帯を選ぶことが重要</li>
+</ul>
+<h3 id="53-%E7%B7%8F%E5%90%88%E7%9A%84%E3%81%AA%E6%88%90%E5%8A%9F%E6%88%A6%E7%95%A5">5.3 総合的な成功戦略</h3>
+<ol>
+<li><strong>カテゴリー選択</strong>: 無名→People &amp; Blogs、知名度あり→Sports</li>
+<li><strong>動画の長さ</strong>: Gaming以外→5-15分、Gaming→20分以上</li>
+<li><strong>投稿時刻</strong>: <strong>13時または15時</strong>（昼の中でも3.3〜3.5百万越え）</li>
+<li><strong>最初が肝心</strong>: 最初の投稿時間が固定されやすい（95.9%継続）→ 最初から13時または15時を選ぶ</li>
+<li><strong>常識を疑う</strong>: 「生活しやすい時間」が「伸びる時間」と一致するとは限らない</li>
+<li><strong>継続改善</strong>: データに基づいて時間帯を見直し、昼の中でもより強い時間を選び続ける</li>
+</ol>
+<hr>
+<h2 id="5-%E7%B5%90%E8%AB%96">5. 結論</h2>
+<h3 id="61-%E4%BB%AE%E8%AA%AC%E6%A4%9C%E8%A8%BC%E3%81%AE%E3%81%BE%E3%81%A8%E3%82%81">6.1 仮説検証のまとめ</h3>
+<p><strong>仮説1</strong>: 部分的に支持。カテゴリー依存性が強く、Gamingを除き短い動画が有利。
+<strong>仮説2</strong>: 支持。Music安定（中央値3位）。知名度依存度はPeople &amp; Blogs最低、Sports最安定。
+<strong>仮説3</strong>: 不支持だが重要な発見。夜投稿ではなく<strong>13時または15時の昼投稿が最適投稿時刻（再生回数2.7倍、登録者数6.05倍）</strong>。6段階分析で科学的に証明。昼投稿者の85.1%が習慣的に継続使用。95.9%のクリエイターが最初の時間帯を固定（投稿時間は習慣化される）。パラドックス（夜投稿が多い、昼投稿が少ない）の理由は、最初の選択を習慣的に継続しているため。</p>
+<h3 id="62-%E4%B8%BB%E8%A6%81%E3%81%AA%E7%99%BA%E8%A6%8B">6.2 主要な発見</h3>
+<ol>
+<li>カテゴリーごとに最適な動画の長さと知名度依存度が異なる</li>
+<li>無名ならPeople &amp; Blogs、知名度ありならSportsが最適</li>
+<li>変動係数でカテゴリーの安定性を定量化（Sports 123% vs People &amp; Blogs 478%）</li>
+<li><strong>13時または15時が最適投稿時刻（再生回数2.7倍、登録者数6.05倍）</strong> — 12時・16時など平均100万未満の時間との差が大きい</li>
+<li><strong>昼投稿者の85.1%が継続的に昼を選択 → 習慣的に同じ時間帯を使用</strong></li>
+<li><strong>95.9%のクリエイターが最初の時間帯を固定 → 投稿時間は習慣化される</strong></li>
+<li><strong>最初の投稿時間の選択が最も重要（後から変更されにくい習慣となる）</strong></li>
+</ol>
+<hr>
+<h2 id="7-%E3%83%87%E3%83%BC%E3%82%BF%E3%81%A8%E5%88%86%E6%9E%90%E6%89%8B%E6%B3%95">7. データと分析手法</h2>
+<p><strong>データ</strong>: YouTube Data API v3、30カ国6,000件（mostPopularチャート）<br>
+<strong>分析手法</strong>: Pearson/Spearman相関、IQR法、Kruskal-Wallis検定、変動係数</p>
+<hr>
+<p><em>本レポートは、YouTube Data API v3を用いた実証分析に基づいて作成されました（2025年11月27日）</em></p>
+
+</body>
+</html>
